@@ -1,5 +1,5 @@
-const CACHE='santa-three-v1.0.0';
-const CORE=['./','./index.html','./style.css','./game.js','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
+const CACHE='santa-three-v0.2.0';
+const CORE=['./','./index.html','./style.css?v=2','./game.js?v=2','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
 const THREE='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await cache.add(new Request(THREE,{mode:'cors'}));await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('santa-three-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));

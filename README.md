@@ -1,6 +1,10 @@
-# SANTA — Il regno di ghiaccio
+# SANTA — Il regno di ghiaccio | V0.2 Nordic
 
-Prototipo 3D del capitolo I, realizzato in JavaScript e Three.js r160. Non richiede npm, Node.js, database, API key o compilazione. Tutti i modelli sono costruiti proceduralmente nel codice. Licenza della libreria Three.js: MIT (caricata dal CDN jsDelivr).
+Prototipo 3D del capitolo I, realizzato in JavaScript e Three.js r160. Non richiede npm, Node.js, database, API key o compilazione. Tutti i modelli e le texture sono costruiti proceduralmente nel codice. Direzione artistica nordica adulta, semirealistica, non fotorealistica. Licenza della libreria Three.js: MIT (caricata dal CDN jsDelivr).
+
+## Aggiornamento dalla V0.1
+
+Estrai lo ZIP e carica tutti i file nella radice del repository GitHub pubblico già esistente, sovrascrivendo quelli della versione precedente. Fai il commit e apri il medesimo link di GitHub Pages. La cache del service worker è stata aggiornata; se vedi ancora V0.1, ricarica nuovamente dopo l'attivazione del nuovo service worker. Mantieni lo stesso dominio e percorso per conservare i checkpoint esistenti: la chiave localStorage non cambia. Non cancellare i dati del sito se vuoi conservarli.
 
 ## Pubblicazione su GitHub Pages (solo browser)
 
@@ -17,7 +21,7 @@ La prima apertura richiede internet per caricare la libreria Three.js. La modali
 - Joystick sinistro: movimento. Attacco a destra: tocca per la combo di tre colpi, tieni premuto almeno mezzo secondo per l'attacco rotante.
 - NEVE: proiettile con mira assistita e consumo di magia. SCATTO: schivata rapida con breve invulnerabilità e tempo di ricarica.
 - USA: compare vicino all'elfo e al forziere. L'elfo ripristina la salute e spiega l'obiettivo.
-- Sconfiggi tre guardiani (pupazzo di neve, lupo, spirito), apri il forziere nella foresta per sbloccare la lanterna, usala vicino al muro di ghiaccio.
+- Sconfiggi tre guardiani (guardiano di ghiaccio, lupo, spirito), apri il forziere nella foresta per sbloccare la lanterna, usala vicino al muro di ghiaccio.
 - CAMBIA: alterna neve e lanterna. Entra nella grotta, sciogli l'armatura dello Yeti con la lanterna e schiva le sue cariche. Sconfiggilo per completare il capitolo.
 - PC: WASD o frecce, J attacco (anche pressione prolungata), K magia, Spazio scatto, E interazione, Q cambio magia, Esc pausa.
 - Checkpoint dopo lo sblocco della lanterna, dopo lo scioglimento della barriera e alla vittoria. La salute torna al massimo quando si riparte. Le stelle sono il punteggio, non ancora una valuta spendibile.
@@ -29,6 +33,10 @@ La prima apertura richiede internet per caricare la libreria Three.js. La modali
 - `game.js`: scena, geometrie, collisioni, animazioni, nemici, poteri, audio sintetizzato, checkpoint.
 - `manifest.webmanifest`, `sw.js`, `icons/`: supporto PWA.
 
-## Stato della versione
+## Stato della versione V0.2
 
-Il codice è un prototipo verticale: ambiente unico suddiviso in tre zone, grafica stilizzata generata da primitive 3D, ombre semplificate, collisioni circolari, effetti sonori sintetizzati. Non sono ancora presenti modelli animati GLB, musica di sottofondo, negozi, ulteriori magie, dungeon complessi o una slitta guidabile. I controlli sintattici JavaScript e la struttura dei file sono stati verificati; il rendering e il gameplay completi non sono stati testati con Three.js reale in questa sessione per indisponibilità del CDN nell'ambiente di test.
+Revisione artistica del prototipo V0.1: protagonista e nemici con proporzioni più adulte, abiti in stoffa e pelliccia, bastone in legno e metallo, case in pietra e legno con tetti a due falde, abeti irregolari, terreno con texture procedurali e sentiero continuo, nebbia, ombre dinamiche, camera più bassa e ravvicinata, HUD sobrio. I comandi e il sistema di gioco restano invariati. Le ombre hanno risoluzione e frequenza inferiori su mobile; la fluidità effettiva non è garantita finché non viene provata su dispositivi reali.
+
+La grafica è ancora realizzata con geometrie procedurali: non equivale a modelli umani fotorealistici o alla qualità di Assassin's Creed. Per il successivo salto qualitativo servono asset GLB professionali, materiali PBR con mappe ad alta qualità e animazioni scheletriche.
+
+Verifica: sintassi JavaScript e integrità del pacchetto controllate. Impossibile testare il rendering effettivo perché il CDN della libreria Three.js non è raggiungibile dall'ambiente di test. Non è stato eseguito un test end-to-end del gioco, né un benchmark mobile. La V0.1 resta separata e disponibile per eventuale ripristino.
