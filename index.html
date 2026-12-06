@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#10212d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SANTA | Il regno di ghiaccio</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" aria-label="SANTA, gioco di avventura 3D">
+<div id="world"></div><div class="vignette"></div>
+<header id="hud"><div class="stats glass"><div class="hearts" id="hearts" aria-label="Salute"></div><div class="mana"><i id="mana"></i></div><div class="stars"><span>✦</span> <b id="stars">0</b> <span class="sep">·</span> <span id="zone">VILLAGGIO</span></div></div><div class="quest glass"><small>CAPITOLO I</small><strong id="objective">Il risveglio del gelo</strong><span id="hint">Raggiungi la foresta.</span></div><button id="pause" class="pause glass" aria-label="Pausa">Ⅱ</button></header>
+<div id="boss" hidden><span>YETI · GUARDIANO DEL GELO</span><div><i id="bossFill"></i></div><small id="bossHint"></small></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="controls"><div id="joystick" aria-label="Joystick"><span id="stick"></span></div><div class="actions"><button class="action utility" id="interact" aria-label="Interagisci" hidden><span>✧</span><small>USA</small></button><button class="action magic" id="magic" aria-label="Magia"><span id="magicIcon">❄</span><small id="magicLabel">NEVE</small></button><button class="action hit" id="attack" aria-label="Attacca"><span>⚔</span><small>ATTACCO</small></button><button class="action dodge" id="dash" aria-label="Schiva"><span>➜</span><small>SCATTO</small></button><button class="action switch" id="switch" aria-label="Cambia magia" hidden><span>⇄</span><small>CAMBIA</small></button></div></div>
+<div id="keyboard">WASD / frecce · J attacco (tieni premuto) · K magia · Spazio scatto · E usa · Q cambia</div>
+<section id="overlay" class="overlay"><div class="panel"><div class="eyebrow">AVVENTURA 3D · CAPITOLO I</div><div class="emblem">✦</div><h1 id="title">SANTA</h1><h2 id="subtitle">Il regno di ghiaccio</h2><p id="description">La Stella del Natale è scomparsa. Attraversa la foresta dei pini silenziosi e affronta il guardiano del gelo.</p><button id="start" class="primary" disabled>Caricamento…</button><button id="newgame" class="secondary" hidden>Nuova partita</button><div class="foot" id="foot">Grafica 3D · Per giocare, ruota il telefono in orizzontale.</div></div></section>
+<div id="rotate"><div>↻</div><strong>Ruota il telefono</strong><p>Il regno ti aspetta in orizzontale.</p></div>
+</main>
+<script>window.addEventListener('error',function(e){if(!window.gameReady){document.getElementById('description').textContent='Impossibile avviare il motore 3D. Verifica la connessione e la compatibilità WebGL del browser, poi ricarica.';document.getElementById('start').textContent='Ricarica';document.getElementById('start').disabled=false;document.getElementById('start').onclick=()=>location.reload();}});</script>
+<script type="module" src="game.js"></script>
+</body></html>

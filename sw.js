@@ -1,0 +1,6 @@
+const CACHE='santa-three-v1.0.0';
+const CORE=['./','./index.html','./style.css','./game.js','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
+const THREE='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await cache.add(new Request(THREE,{mode:'cors'}));await self.skipWaiting();})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('santa-three-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin&&req.url!==THREE)return;event.respondWith((async()=>{const cache=await caches.open(CACHE);if(req.mode==='navigate'){try{const res=await fetch(req);if(res.ok)await cache.put('./index.html',res.clone());return res;}catch{return (await cache.match('./index.html'))||Response.error();}}const stored=await cache.match(req);if(stored)return stored;const res=await fetch(req);if(res.ok)await cache.put(req,res.clone());return res;})());});
